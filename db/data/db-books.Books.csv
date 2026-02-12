@@ -1,0 +1,6 @@
+ID;title;author;price;publishedDate;digitalCopy
+eb8e2621-e87a-4010-b7b8-278a2eb266bd;The Pragmatic Programmer;Andrew Hunt, David Thomas;42.50;1999-10-30T00:00:00Z;true
+4320ca9a-5354-402c-8ba0-c2a84d58ed1e;Clean Code;Robert C. Martin;37.99;2008-08-01T00:00:00Z;true
+0d0f743e-d37c-483c-9eae-04825adcd19e;Introduction to Algorithms;Thomas H. Cormen;89.75;2009-07-31T00:00:00Z;false
+0f044bfd-8d78-49fd-a498-b55c43026379;Design Patterns;Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides;54.20;1994-10-21T00:00:00Z;true
+4c985281-1f8a-481d-847c-97c589639e9e;Refactoring;Martin Fowler;47.30;2018-11-19T00:00:00Z;false

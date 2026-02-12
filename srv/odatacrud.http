@@ -1,0 +1,25 @@
+GET http://localhost:4004/odata/v4/library-srv/BooksSet
+
+###
+POST http://localhost:4004/odata/v4/library-srv/BooksSet
+Content-Type: application/json
+
+{
+  "title": "Test Driven Development",
+  "author": "Kent Beck",
+  "price": 29.99,
+  "publishedDate": "2002-11-08T00:00:00Z",
+  "digitalCopy": true
+}
+
+###
+PUT http://localhost:4004/odata/v4/library-srv/BooksSet(4320ca9a-5354-402c-8ba0-c2a84d58ed1e)
+Content-Type: application/json
+
+{
+  "title": "Development",
+  "author": "Beck",
+  "price": 29.99,
+  "publishedDate": "2002-11-08T00:00:00Z",
+  "digitalCopy": true
+}
