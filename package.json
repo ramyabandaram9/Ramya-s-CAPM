@@ -3,14 +3,72 @@
   "version": "1.0.0",
   "description": "A simple CAP project.",
   "dependencies": {
+    "@cap-js/hana": "^2",
     "@sap/cds": "^9",
-    "express": "^4"
+    "@sap/xssec": "^4.12.2",
+    "express": "^4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^2"
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "@sap/ux-ui5-tooling": "^1.20.2",
+    "@ui5/cli": "^4.0.44",
+    "cds-plugin-ui5": "^0.13.0",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5",
+    "ui5-task-zipper": "^3.5.1"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-capmfioriapp": "cds watch --open capmfioriapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy bookscapm --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
   },
-  "private": true
+  "private": true,
+  "cds": {
+    "sql": {
+      "native_hana_associations": false
+    },
+    "requires": {
+      "auth": {
+        "[production]": {
+          "strategy": "JWT"
+        },
+        "[development]": {
+          "strategy": "mocked",
+          "users": {
+            "ramya": {
+              "password": "Chinni",
+              "roles": [
+                "Admin"
+              ]
+            },
+            "kid1": {
+              "password": "welcome",
+              "roles": [
+                "Kids"
+              ],
+              "userAttributes": {
+                "booksAgeGroup": [
+                  "KIDS"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "[production]": {
+        "db": "hana"
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/capmfioriapp"
+  ]
 }
